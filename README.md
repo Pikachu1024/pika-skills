@@ -2,9 +2,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
-<a href="https://skills.sh/Pikachu1024/pika-skills"><img alt="skills.sh" src="https://skills.sh/b/Pikachu1024/pika-skills?style=for-the-badge" height="28"></a>
-<img alt="10 skills" src="https://img.shields.io/badge/skills-10-0a0a0a?style=for-the-badge" height="28">
-<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0a0a0a?style=for-the-badge" height="28"></a>
+[![skills.sh](https://skills.sh/b/Pikachu1024/pika-skills)](https://skills.sh/Pikachu1024/pika-skills)
 
 Ten focused agent skills for everyday software development, adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills). No issue tracker, no router skill, no forced pipeline: each skill stands alone, and the ones that write project docs share one layout.
 

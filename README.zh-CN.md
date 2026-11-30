@@ -2,9 +2,7 @@
 
 [English](README.md) | 简体中文
 
-<a href="https://skills.sh/Pikachu1024/pika-skills"><img alt="skills.sh" src="https://skills.sh/b/Pikachu1024/pika-skills?style=for-the-badge" height="28"></a>
-<img alt="10 个 skill" src="https://img.shields.io/badge/skills-10-0a0a0a?style=for-the-badge" height="28">
-<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0a0a0a?style=for-the-badge" height="28"></a>
+[![skills.sh](https://skills.sh/b/Pikachu1024/pika-skills)](https://skills.sh/Pikachu1024/pika-skills)
 
 面向日常软件开发的 10 个专用 agent skill，改编自 [Matt Pocock 的 skills](https://github.com/mattpocock/skills)。不带 issue tracker、没有 router、不强制工作流：每个 skill 都能单独使用，写项目文档的 skill 共享同一套目录约定。
 
