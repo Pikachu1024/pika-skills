@@ -1,32 +1,71 @@
 ---
 name: research
-description: "Answer a factual question from primary sources — official docs, source code, specs, changelogs — with version-pinned citations. Use when a decision is blocked on missing facts, or 查一下 / 调研 / 这个 API 怎么用 / 最新版本是哪个."
+description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file, or turn a decision the user can't answer alone into a questionnaire for someone else. Use when the user wants a topic researched, docs or API facts gathered, reading legwork delegated, or questions prepared for an expert.
 ---
 
-# research
+# Research
 
-Find facts. Leave decisions to the user.
+Two modes. Pick by where the answer lives:
 
-## When not to use
+- **Research** (default): the answer exists in sources you can read.
+- **Questionnaire**: the answer lives in someone else's head, and the user needs a document to extract it.
 
-The repo or established knowledge already answers it → answer directly, no research.
+## Mode: Research
 
-## Process
+Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.
 
-1. **State the question in one line**, plus which decision it unblocks. Vague question → sharpen it first, or route to `think`.
-2. **Delegate when possible.** Spawn a fresh-context agent so the main thread keeps working. Give it the question, not your guesses.
-3. **Primary sources only:** official documentation, the library's own source and tests, spec text, first-party changelog. Trace every claim to its owner. Pin the version from the manifest, not from memory.
-4. **Answer format**, in conversation, ≤10 lines:
+Its job:
 
-   ```md
-   Question: ...
-   Answer: ...
-   Evidence: <page-level URL> (vX.Y)
-   Implication for this repo: ...
-   ```
+1. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
+2. Write the findings to a single Markdown file, citing each claim's source.
+3. Save it where the repo already keeps such notes; match the existing convention, and if there is none, put it somewhere sensible and say where.
 
-5. **Persist only what will be re-read.** Durable constraints → adr `Constraints` / `Interfaces` with the source link, when that adr exists; otherwise hand them to the caller to record. Task-scoped facts → PRD `Links`. No standalone research file unless the user asks.
+## Mode: Questionnaire
 
-## Done when
+Turn something the user can't answer alone into a **questionnaire**: a Markdown document they hand to one person to fill in async, or fill out together over a meeting. The recipient holds knowledge the user lacks; the questionnaire pulls it out of them.
 
-The claim that unblocked the decision has a primary source and a version. Contradictory sources are reported, not averaged. Name the next command, or say the question is answered and nothing further is needed.
+**Grill the send, not the subject.** Interview the user only about the _send_, which they can always answer: who it goes to, and what they need back. The questions in the document then target the **gap** between what the recipient knows and what the user needs.
+
+1. **Who is it going to?** Ask, in one exchange, the recipient's role, expertise, and relationship to the user. This fixes the questionnaire's tone and how much context it must carry. Done when you know who the recipient is and what they know that the user doesn't.
+
+2. **What do you need back?** Ask, in one exchange, the specific decisions or facts the user can't resolve alone and needs from this person. Done when you have a concrete list of what the user must walk away able to do or decide.
+
+3. **Write the questionnaire.** Draft questions aimed at the gap from steps 1–2, following the Document structure below. Write it to `to-questionnaire-<slug>.md` in the current directory (slug from the topic) and report the path. Done when the file exists and every item the user named in step 2 is covered by a question.
+
+### Document structure
+
+Frame the document as a **discovery questionnaire**: the user lacks context, the recipient holds it. Order questions most-important-first, since async means you may only get one pass, and group them under `##` headings by theme once there are more than a handful. Write it using the template below.
+
+<questionnaire-template>
+
+# <Questionnaire title>
+
+**Purpose:** why this questionnaire exists and the decision riding on it.
+
+**From:** <the user>, **To:** <the recipient>, **How your answers will be used:** <where they go>
+
+## Context
+
+One paragraph orienting a recipient who wasn't in the user's head. Enough to answer well, not a page.
+
+## How to answer
+
+Deadline and rough effort. Partial answers and "I don't know" are useful: flag anything you're unsure of rather than skipping it.
+
+## <Theme heading>
+
+One `##` section per theme. Under each, its questions, most-important-first. Every question is one idea, never compound, with an answer stub directly beneath, and a one-line _why this matters_ only where the question could be misread or invite a throwaway answer.
+
+<question-example>
+### What load is the system expected to handle at launch?
+
+_Why this matters: it decides whether we provision for burst traffic now or defer it._
+
+>
+</question-example>
+
+## Anything else?
+
+A closing catch-all: anything we didn't ask that we should know?
+
+</questionnaire-template>

@@ -1,0 +1,39 @@
+# Architecture
+
+{{ONE_PARAGRAPH_DESCRIBING_THE_SHAPE_AND_THE_MAIN_DESIGN_IDEA}}
+
+## Modules
+
+| Module | Public entry | Owns |
+| --- | --- | --- |
+| `{{MODULE_1}}` | `{{ENTRY_1}}` | {{RESPONSIBILITY_1}} |
+| `{{MODULE_2}}` | `{{ENTRY_2}}` | {{RESPONSIBILITY_2}} |
+
+- A module is defined by its public entry point. Everything else inside it is private.
+- Callers import through the entry point only; deep imports are bugs.
+
+## Dependency direction
+
+```
+{{APP}} → {{FEATURES}} → {{SHARED}}
+```
+
+- Dependencies point inward. `{{SHARED}}` never imports a feature.
+- Allowed: {{ALLOWED_CROSS_MODULE_CALLS}}
+- Forbidden: {{FORBIDDEN_CROSS_MODULE_CALLS}}
+
+## Seams and tests
+
+- Tests live at the public entry points listed above, not against private helpers.
+- Each seam is either in-process (a function boundary) or out-of-process (I/O, network, database). Name which:
+  - {{SEAM_1}}
+  - {{SEAM_2}}
+- Prefer faking out-of-process seams at the boundary over mocking internals.
+
+## Decisions
+
+Past decisions are recorded in [docs/adr/](adr/). Do not re-litigate them in code review; raise a new ADR instead.
+
+## Open questions
+
+- {{OPEN_QUESTION_1}}
