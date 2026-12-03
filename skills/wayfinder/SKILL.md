@@ -1,20 +1,20 @@
 ---
 name: wayfinder
-description: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets under docs/wayfinder/, and resolve them one at a time until the way to the destination is clear.
+description: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets under docs/wayfinder/, resolving them one at a time. Use when the effort is too big for one session and the path isn't clear yet.
 disable-model-invocation: true
 ---
 
-A loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** under `docs/wayfinder/<map>/`, then works its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear.
+A loose idea arrives, too big for one agent session and wrapped in fog: the way to the **destination** isn't visible yet. Wayfinding finds that way. This skill charts it as a **shared map** under `docs/wayfinder/<map>/`, then works its **decision tickets** (questions whose resolution is a decision, not a build slice) one at a time until the route is clear.
 
-The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
+Naming the destination is the first act of charting; it shapes every ticket. It might be a spec to iterate on, a decision to lock before planning, or an in-place change like a data migration. The map is domain-agnostic: engineering, course content, whatever fits.
 
 ## Plan, don't do
 
-Wayfinder is **planning** by default: each ticket resolves a decision, and the map is done when the way is clear, with nothing left to decide before someone goes and does the thing. The pull to just do the work is usually the signal you've reached the edge of the map and it's time to hand off. An effort can override this in its **Notes**, carrying execution into the map itself, but absent that, produce decisions, not deliverables.
+Wayfinder is **planning** by default: each ticket resolves a decision, and the map is done when the way is clear with nothing left to decide. The pull to just do the work usually means you've reached the edge of the map — time to hand off. An effort can override this in its **Notes**, carrying execution into the map, but absent that, produce decisions, not deliverables.
 
 ## Refer by name
 
-Every map and ticket has a **name**: the map's folder name and each ticket's `title` frontmatter. In everything the human reads (narration, the map's Decisions-so-far), refer to it by that name, never by a bare number or slug. A wall of `01, 02, 04` is illegible; names read at a glance. The file link doesn't vanish; a name wraps its link, but it rides _inside_ the name, never stands in for it.
+Every map and ticket has a **name**: the map's folder name and each ticket's `title` frontmatter. In everything the human reads (narration, Decisions so far), refer to it by name, never by a bare number or slug; a wall of `01, 02, 04` is illegible. A name wraps its link — the link rides _inside_ the name, never stands in for it.
 
 ## The Map
 
@@ -108,24 +108,22 @@ Word each question so "yes" accepts your recommendation. Finding _facts_ is your
 
 ## Fog of war
 
-The map is _deliberately_ incomplete: don't chart what you can't yet see. Beyond the live tickets lies the **fog of war**: the dim view of decisions and investigations you can tell are coming but can't yet pin down, because they hang on questions still open. Resolving a ticket clears the fog ahead of it, graduating whatever's now specifiable into fresh tickets, one at a time, until the way to the destination is clear and no tickets remain.
+The map is _deliberately_ incomplete: don't chart what you can't see yet. Beyond the live tickets is the **fog of war** — decisions and investigations you can tell are coming but can't pin down because they depend on open questions. Resolving a ticket clears the fog ahead of it, graduating whatever's now specifiable into fresh tickets, until the way to the destination is clear and no tickets remain.
 
-The map's **Not yet specified** section is where that dim view is written down: the suspected question, the area to revisit later. It's the undiscovered frontier _toward_ the destination: everything here is in scope, just not sharp enough to ticket. Write as loosely or as fully as the view allows; it doubles as a signpost for collaborators reading where the effort is headed.
+That dim view lives in the map's **Not yet specified** section: the suspected question, the area to revisit later. Everything there is in scope, just not sharp enough to ticket. It doubles as a signpost for collaborators.
 
 **Fog or ticket?** The test is whether you can state the question precisely now, _not_ whether you can answer it now.
 
-- **Ticket when** the question is already sharp, even if it's blocked and you can't act on it yet.
-- **Not yet specified when** you can't yet phrase it that sharply. Don't pre-slice the fog into ticket-sized pieces: it's coarser than a ticket, and one patch may graduate into several tickets, or none, once the frontier reaches it.
+- **Ticket** when the question is already sharp, even if blocked and you can't act on it yet.
+- **Not yet specified** when you can't phrase it that sharply. Don't pre-slice the fog into ticket-sized pieces: one patch may graduate into several tickets, or none.
 
 **Not yet specified** excludes what's already decided (Decisions so far), what's already a live ticket, and what's out of scope (the next section).
 
 ## Out of scope
 
-Fog only ever gathers _toward_ the destination. The destination fixes the scope, so work beyond it is **out of scope**: it isn't fog, and it doesn't belong in **Not yet specified**. It gets its own **Out of scope** section on the map: work you've consciously ruled out of _this_ effort. Scope, not sharpness, lands it here.
+Fog only gathers _toward_ the destination. The destination fixes the scope, so work beyond it is **out of scope**: not fog, and not in **Not yet specified**. It gets its own **Out of scope** section: work you've consciously ruled out of _this_ effort. Scope, not sharpness, lands it here. Out-of-scope work never graduates (the frontier stops at the destination), so it returns only if the destination is redrawn, then as a fresh effort.
 
-Out-of-scope work never graduates (the frontier stops at the destination), so it returns only if the destination is redrawn, and then as a fresh effort, not a resumption.
-
-Ruling something out of scope is a scoping act, not a step on the route. When a ticket that already exists turns out to sit past the destination (mis-scoped in while charting, or exposed by a resolution), **close it** (set `status: closed`; a closed ticket is unambiguously off the frontier) and leave one line in the **Out of scope** section: the gist, why it's out of scope, and a link. It stays out of **Decisions so far**, which records the route actually walked; a scope boundary isn't a step on it.
+Ruling something out of scope is a scoping act, not a step on the route. When a ticket turns out to sit past the destination (mis-scoped in while charting, or exposed by a resolution), **close it** (`status: closed`) and leave one line in **Out of scope**: the gist, why it's out of scope, and a link. It stays out of **Decisions so far**, which records the route actually walked; a scope boundary isn't a step on it.
 
 ## Invocation
 

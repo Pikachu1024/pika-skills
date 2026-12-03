@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up.
+description: Compact the current conversation into a handoff document for another agent. Use when ending a session and handing work to a fresh agent.
 argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---

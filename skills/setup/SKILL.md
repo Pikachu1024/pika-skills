@@ -1,6 +1,6 @@
 ---
 name: setup
-description: "Initialize or retrofit a repository for agent-assisted development. Detect whether the repo is empty or existing, ask which stack and layout to use, then write AGENTS.md (with behavioral guardrails at the top), baseline project files, docs/prd, docs/adr, docs/wayfinder, and docs/ARCHITECTURE.md. Use when starting a project, onboarding an existing repo to AI agents, or standardizing project documentation. Never moves or deletes existing code without explicit confirmation."
+description: "Set up or retrofit a repo for agent-assisted development: write AGENTS.md, baseline files, docs/prd, docs/adr, docs/wayfinder, and docs/ARCHITECTURE.md. Use when starting a project, onboarding an existing repo to AI agents, or standardizing project docs. Never moves or deletes existing code without explicit confirmation."
 ---
 
 # Setup
@@ -82,8 +82,7 @@ List the files created and updated. End with the next step: run `spec` to turn t
 
 ## References
 
-- `references/LAYOUTS.md`: best-practice directory layouts for TypeScript/Node, Java/Kotlin, Python, Go, and generic repos.
+- `references/LAYOUTS.md`: directory layouts for TypeScript/Node, Java/Kotlin, Python, Go.
 - `references/WRITING-FOR-AGENTS.md`: how to write documents agents consume.
 - `references/SKILL-MECHANICS.md`: frontmatter and invocation guidance for skills.
-- `assets/AGENTS.md.tmpl`: the default `AGENTS.md` template.
-- `assets/ARCHITECTURE.md.tmpl`: the default `docs/ARCHITECTURE.md` template.
+- `assets/AGENTS.md.tmpl`, `assets/ARCHITECTURE.md.tmpl`: default templates.
