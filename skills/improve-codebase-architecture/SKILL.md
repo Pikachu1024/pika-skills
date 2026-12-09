@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick. Use when looking to improve architecture, testability, or AI-navigability.
+description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one the user picks. Use when looking to improve architecture, testability, or AI-navigability.
 disable-model-invocation: true
 ---
 

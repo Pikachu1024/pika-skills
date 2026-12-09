@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Review changes since a fixed point (commit, branch, tag, or merge-base) on two axes — Standards (repo coding standards?) and Spec (matches the PRD/spec?) — in parallel sub-agents. Use when reviewing a branch, a PR, WIP changes, or \"review since X\"."
+description: "Review changes since a fixed point (commit, branch, tag, or merge-base) on two axes — Standards (follows repo conventions?) and Spec (matches the PRD/spec?) — in parallel sub-agents. Use when reviewing a branch, a PR, WIP changes, or \"review since X\"."
 ---
 
 Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
