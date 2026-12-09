@@ -56,6 +56,17 @@ submitForm
   launchAgent
 ```
 
+File-layout change:
+
+```diff
+ src/
+ ├── sessions/
+-└── transport.ts
++└── transport/
++    ├── client.ts
++    └── stream.ts
+```
+
 ```ts
 function expandSkill(command: string): string {
   const skillName = command.slice(1);
