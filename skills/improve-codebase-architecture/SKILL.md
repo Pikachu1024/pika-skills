@@ -60,7 +60,7 @@ Do NOT propose interfaces yet. After the file is written, ask the user: "Which o
 
 ### 3. Grilling loop
 
-Once the user picks a candidate, grill them using the round format in [references/GRILLING.md](references/GRILLING.md) to walk the decision tree: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
+Once the user picks a candidate, grill them using the round format in [references/GRILLING.md](references/GRILLING.md) to walk the decision tree: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive. Use [references/DEEPENING.md](references/DEEPENING.md) for dependency categories and seam discipline.
 
 Side effects happen inline as decisions crystallize; keep the domain model current as you go:
 
