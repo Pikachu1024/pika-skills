@@ -34,7 +34,7 @@ Turn something the user can't answer alone into a **questionnaire**: a Markdown 
 
 ### Document structure
 
-Frame the document as a **discovery questionnaire**: the user lacks context, the recipient holds it. Order questions most-important-first, since async means you may only get one pass, and group them under `##` headings by theme once there are more than a handful. Write it using the template below.
+Frame the document as a **discovery questionnaire**: the user lacks context, the recipient holds it. Async means you may only get one pass, so lead with what matters most. Write it using the template below.
 
 <questionnaire-template>
 

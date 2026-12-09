@@ -5,7 +5,7 @@ description: "Set up or retrofit a repo for agent-assisted development: write AG
 
 # Setup
 
-Create a consistent, agent-friendly baseline for any repository. This skill works for empty directories and for existing codebases.
+Create a consistent, agent-friendly baseline for any repository. This skill works for empty directories and for existing codebases; on existing repos it only adds or merges documentation.
 
 ## Process
 
