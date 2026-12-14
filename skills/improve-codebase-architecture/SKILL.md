@@ -10,7 +10,7 @@ Surface architectural friction and propose **deepening opportunities**: refactor
 
 This command is _informed_ by the project's domain model and built on a shared design vocabulary, copied into [references/CODEBASE-DESIGN.md](references/CODEBASE-DESIGN.md): **module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**, and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Read it before scanning. Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
 
-The domain language in `GLOSSARY.md` gives names to good seams; ADRs in `docs/adr/` record decisions this command should not re-litigate. Read both first.
+The domain language in existing PRDs gives names to good seams; the ADRs record decisions this command should not re-litigate. Read both first.
 
 ## Process
 
@@ -48,7 +48,7 @@ For each candidate, render a card with:
 
 End the report with a **Top recommendation** section: which candidate you'd tackle first and why.
 
-**Use GLOSSARY.md vocabulary for the domain, and the CODEBASE-DESIGN.md vocabulary for the architecture.** If `GLOSSARY.md` defines "Order," talk about "the Order intake module," not "the FooBarHandler," and not "the Order service."
+**Use the PRDs' vocabulary for the domain, and the CODEBASE-DESIGN.md vocabulary for the architecture.** If the PRDs define "Order," talk about "the Order intake module," not "the FooBarHandler," and not "the Order service."
 
 **ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it clearly in the card (e.g. a warning callout: _"contradicts ADR-0007, but worth reopening because…"_). Don't list every theoretical refactor an ADR forbids.
 
@@ -60,9 +60,7 @@ Do NOT propose interfaces yet. After the file is written, ask the user: "Which o
 
 Once the user picks a candidate, grill them using the round format in [references/GRILLING.md](references/GRILLING.md) to walk the decision tree: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive. Use [references/DEEPENING.md](references/DEEPENING.md) for dependency categories and seam discipline.
 
-Side effects happen inline as decisions crystallize; keep the domain model current as you go:
+Side effects happen inline as decisions crystallize:
 
-- **Naming a deepened module after a concept not in `GLOSSARY.md`?** Add the term to `GLOSSARY.md`. Create the file lazily if it doesn't exist.
-- **Sharpening a fuzzy term during the conversation?** Update `GLOSSARY.md` right there.
 - **User rejects the candidate with a load-bearing reason?** Offer an ADR, framed as: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Only offer when the reason would actually be needed by a future explorer to avoid re-suggesting the same thing; skip ephemeral reasons ("not worth it right now") and self-evident ones.
 - **Want to explore alternative interfaces for the deepened module?** Read [references/DESIGN-IT-TWICE.md](references/DESIGN-IT-TWICE.md) and use its design-it-twice parallel sub-agent pattern.

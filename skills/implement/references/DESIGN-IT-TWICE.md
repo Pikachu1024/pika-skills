@@ -27,7 +27,7 @@ Prompt each sub-agent with a separate technical brief (file paths, coupling deta
 - Agent 3: "Optimise for the most common caller: make the default case trivial."
 - Agent 4 (if applicable): "Design around ports & adapters for cross-seam dependencies."
 
-Include both [CODEBASE-DESIGN.md](CODEBASE-DESIGN.md) vocabulary and GLOSSARY.md vocabulary in the brief so each sub-agent names things consistently with the architecture language and the project's domain language.
+Include both [CODEBASE-DESIGN.md](CODEBASE-DESIGN.md) vocabulary and the project's domain vocabulary from its PRDs in the brief, so each sub-agent names things consistently with the architecture language and the domain.
 
 Each sub-agent outputs:
 

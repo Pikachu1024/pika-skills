@@ -7,7 +7,7 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
-When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
+When exploring the codebase, check the ADRs in the area you're touching for a clear mental model of the relevant modules.
 
 ## Redact
 
@@ -124,6 +124,8 @@ If a correct seam exists:
 3. Apply the fix.
 4. Watch it pass.
 5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
+
+Fix the root cause once in the shared function: grep every caller of anything whose signature or behavior changes; never patch one caller and leave the shared code broken.
 
 ## Phase 6: Cleanup
 

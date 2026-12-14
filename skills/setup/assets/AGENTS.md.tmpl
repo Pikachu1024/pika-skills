@@ -2,8 +2,6 @@
 
 ## Behavioral guidelines
 
-Behavioral guidelines to reduce common LLM coding mistakes, derived from [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876) on LLM coding pitfalls.
-
 **Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
 
 ### 1. Think Before Coding
@@ -18,13 +16,24 @@ Before implementing:
 
 ### 2. Simplicity First
 
-**Minimum code that solves the problem. Nothing speculative.**
+**Minimum code that solves the problem. Nothing speculative. The best code is the code never written.**
+
+Take the first option that fully works:
+1. Does it need to exist? Skip what nobody asked for; name it in one line.
+2. Already in this repo (a helper, component, pattern)? Reuse it the way the code around it does.
+3. Standard library, platform, or an installed dependency? Use it; never add a dependency for a few lines.
+4. Otherwise, the minimum code that works — one line if a reader gets it at a glance.
 
 - No features beyond what was asked.
 - No abstractions for single-use code.
 - No "flexibility" or "configurability" that wasn't requested.
 - No error handling for impossible scenarios.
 - If you write 200 lines and it could be 50, rewrite it.
+- Deletion beats addition. No wrapper, option, or "for later" code without a request.
+- Be lazy about the solution, never about the change: finish every caller, test, and fixture it touches.
+- Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility.
+- New non-trivial logic — a branch, a loop, a parser, money, security, a script — leaves one small test or self-check. Trivial changes need none.
+- A known limitation gets a one-line comment: `shortcut: <the limit>, <when to upgrade>`.
 
 Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
 
@@ -80,23 +89,19 @@ Run the single-file or single-test variant when iterating; run the full suite be
 
 ## Layout
 
-{{SHORT_TREE_OR_POINTER_TO_docs/ARCHITECTURE.md}}
+{{SHORT_TREE}}
 
 - `src/` — application code
 - `tests/` — tests that do not belong to a single module
 - `docs/prd/` — product requirements
 - `docs/adr/` — architecture decisions
-- `docs/wayfinder/` — plans for large efforts
-- `GLOSSARY.md` — domain language (if present)
 
-Module boundaries and dependency rules live in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Read it before adding a module or crossing a boundary.
+Module boundaries and dependency direction follow the existing code and the ADRs in `docs/adr/`. Read the nearest module before adding or crossing a boundary.
 
 ## Documentation
 
 - **PRD** — what to build and why: `docs/prd/NNNN-<slug>.md`
 - **ADR** — decisions that are hard to reverse: `docs/adr/NNNN-<slug>.md`
-- **Wayfinder map** — destination, decisions, open questions for a large effort: `docs/wayfinder/<map>/MAP.md`
-- **Glossary** — canonical domain terms: `GLOSSARY.md`
 
 Create these lazily. Do not scaffold empty numbering.
 

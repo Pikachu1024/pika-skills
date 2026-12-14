@@ -1,6 +1,6 @@
 ---
 name: research
-description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file, or turn a decision the user can't answer alone into a questionnaire for someone else. Use when the user wants a topic researched, docs or API facts gathered, reading legwork delegated, or questions prepared for an expert.
+description: Investigate a question against high-trust primary sources and report the findings, or turn a decision the user can't answer alone into a questionnaire for someone else. Use when the user wants a topic researched, docs or API facts gathered, reading legwork delegated, or questions prepared for an expert.
 ---
 
 # Research
@@ -17,12 +17,12 @@ Spin up a **background agent** to do the research, so you keep working while it 
 Its job:
 
 1. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
-2. Write the findings to a single Markdown file, citing each claim's source.
-3. Save it where the repo already keeps such notes; match the existing convention, and if there is none, put it somewhere sensible and say where.
+2. Report the findings, citing each claim's source.
+3. Write no file unless the user asks for one: the notes are working output, not a deliverable.
 
 ## Mode: Questionnaire
 
-Turn something the user can't answer alone into a **questionnaire**: a Markdown document they hand to one person to fill in async, or fill out together over a meeting. The recipient holds knowledge the user lacks; the questionnaire pulls it out of them.
+Turn something the user can't answer alone into a **questionnaire**: a document they hand to one person to fill in async, or fill out together over a meeting. The recipient holds knowledge the user lacks; the questionnaire pulls it out of them.
 
 **Grill the send, not the subject.** Interview the user only about the _send_, which they can always answer: who it goes to, and what they need back. The questions in the document then target the **gap** between what the recipient knows and what the user needs.
 
@@ -30,7 +30,7 @@ Turn something the user can't answer alone into a **questionnaire**: a Markdown 
 
 2. **What do you need back?** Ask, in one exchange, the specific decisions or facts the user can't resolve alone and needs from this person. Done when you have a concrete list of what the user must walk away able to do or decide.
 
-3. **Write the questionnaire.** Draft questions aimed at the gap from steps 1–2, following the Document structure below. Write it to `to-questionnaire-<slug>.md` in the current directory (slug from the topic) and report the path. Done when the file exists and every item the user named in step 2 is covered by a question.
+3. **Draft the questionnaire.** Draft questions aimed at the gap from steps 1–2, following the Document structure below, and output the questionnaire in the conversation. Done when every item the user named in step 2 is covered by a question.
 
 ### Document structure
 
