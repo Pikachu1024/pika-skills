@@ -18,9 +18,12 @@ That's it. An ADR can be a single paragraph. The value is in recording *that* a 
 
 Only include these when they add genuine value. Most ADRs won't need them.
 
-- **Status** frontmatter (`proposed | accepted | deprecated | superseded by ADR-NNNN`): useful when decisions are revisited
 - **Considered Options**: only when the rejected alternatives are worth remembering
 - **Consequences**: only when non-obvious downstream effects need to be called out
+
+## When a decision changes
+
+The code is the source of truth for *what* the app does; an ADR adds *why*. When the code moves on from an ADR, write a new ADR for the new decision, list the old approach under its Considered Options ("we did this, and dropped it, because..."), and delete the old ADR. Git keeps the history. Do not stack a Status or "supersedes" field into the old file.
 
 ## Numbering
 

@@ -12,8 +12,8 @@ Read `AGENTS.md`, the relevant PRDs, and any ADRs in the area before touching co
 
 ## Size the job
 
-- **Small** (one module, a few user stories): implement in one pass.
-- **Large** (several independent modules or user stories): decompose into a **task graph** with blocking edges. The graph always has a **frontier** of work whose blockers are done; only start tasks on the frontier.
+- **Small** (one module, a few decisions): implement in one pass.
+- **Large** (several independent modules or decision areas): decompose into a **task graph** with blocking edges. The graph always has a **frontier** of work whose blockers are done; only start tasks on the frontier.
 
 ## Steps
 
@@ -29,6 +29,6 @@ Read `AGENTS.md`, the relevant PRDs, and any ADRs in the area before touching co
 
 6. **Review.** Call the Skill tool with `code-review` on the final branch. Fix every issue it raises in a single fresh implementer pass, then re-review.
 
-7. **Commit.** Commit to the current branch, or to the integration branch for a large job, following the repo's commit conventions. Report: source document, tasks or stories completed, tests run, and the branch or commit.
+7. **Commit.** Commit to the current branch, or to the integration branch for a large job, following the repo's commit conventions. Report: source document, tasks completed, tests run, and the branch or commit.
 
 Do not restructure code outside the PRD's scope; follow the Behavioral guidelines in `AGENTS.md`.
