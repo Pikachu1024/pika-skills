@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Turn what is known into two kinds of documents:
 
-- A **PRD** at `docs/prd/NNNN-<slug>.md`: the problem, the solution, implementation and testing decisions, and what is out of scope.
+- A **PRD** at `docs/prd/NNNN-<slug>.md`: the problem, the solution, implementation and testing decisions, the ordered task list, and what is out of scope.
 - **ADRs** at `docs/adr/NNNN-<slug>.md`: only decisions that are hard to reverse, surprising without context, and the result of a real trade-off.
 
 The PRD is the spec. ADRs are the durable record of the choices inside it. Use the vocabulary from existing PRDs and ADRs throughout.
@@ -33,7 +33,7 @@ Offer an ADR only when all three hold — hard to reverse, surprising without co
 
 ### 5. Write the PRD
 
-Write to `docs/prd/NNNN-<slug>.md`, creating `docs/prd/` lazily and using the next free number after scanning it (zero-pad to four digits). Cross-link ADRs from the Implementation Decisions section by number and path, e.g. `ADR-0003` at `docs/adr/0003-<slug>.md`, and add a `Related ADRs` line under the title when there are several. Do not invent implementation details that were not decided; leave them out rather than guessing.
+Write to `docs/prd/NNNN-<slug>.md`, creating `docs/prd/` lazily and using the next free number after scanning it (zero-pad to four digits). Cross-link ADRs from the Implementation Decisions section by number and path, e.g. `ADR-0003` at `docs/adr/0003-<slug>.md`, and add a `Related ADRs` line under the title when there are several. Distil the decisions into the task list: one vertical slice per task, in dependency order, each landing with tests, every task traceable to a decision. Do not invent implementation details that were not decided; leave them out rather than guessing.
 
 ### 6. Report
 
@@ -60,6 +60,14 @@ The decisions made: modules built or modified, interfaces changed, schema and AP
 ## Testing Decisions
 
 What makes a good test (external behavior only, not implementation details), which modules are tested, and prior art for similar tests in the codebase.
+
+## Tasks
+
+Implementable slices in dependency order. One line per task, each one vertical slice that lands with tests and traces back to a decision above. Add `(after T1)` only when a task has blockers.
+
+- **T1** <one-line imperative change>
+- **T2** <one-line imperative change> (after T1)
+- **T3** <one-line imperative change> (after T1, T2)
 
 ## Out of Scope
 
